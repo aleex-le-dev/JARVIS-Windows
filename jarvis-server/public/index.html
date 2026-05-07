@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>J.A.R.V.I.S</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="state-idle">
+
+  <div id="app">
+    <header>
+      <div id="connection-badge" class="badge disconnected">
+        <span class="dot"></span>
+        <span id="connection-label">reconnexion...</span>
+      </div>
+      <h1>J.A.R.V.I.S</h1>
+    </header>
+
+    <div id="orb-container">
+      <canvas id="orb-canvas"></canvas>
+      <div id="status-text">en attente</div>
+    </div>
+
+    <div id="dialogue">
+      <p id="user-text"></p>
+      <p id="jarvis-text"></p>
+    </div>
+
+    <div id="controls">
+      <button id="mic-btn" aria-label="Parler">
+        <svg class="mic-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/>
+          <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+          <line x1="12" y1="19" x2="12" y2="23"/>
+          <line x1="8" y1="23" x2="16" y2="23"/>
+        </svg>
+        <svg class="stop-icon" viewBox="0 0 24 24" fill="currentColor" style="display:none">
+          <rect x="4" y="4" width="16" height="16" rx="2"/>
+        </svg>
+      </button>
+      <span id="mic-label">APPUYER POUR PARLER</span>
+    </div>
+
+    <button id="stop-jarvis-btn" style="display:none">⏹ Arrêter</button>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

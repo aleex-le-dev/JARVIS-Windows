@@ -1,0 +1,81 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --clr-bg: #0a0a0f;
+  --clr-surface: #12121a;
+  --clr-border: #1e1e2e;
+  --clr-text: #e0e0f0;
+  --clr-muted: #6060a0;
+  --clr-accent: #4fc3f7;
+  --clr-accent2: #7c4dff;
+  --clr-idle: #4fc3f7;
+  --clr-listening: #69f0ae;
+  --clr-thinking: #ffd740;
+  --clr-speaking: #ff6e40;
+}
+
+html, body { height: 100%; background: var(--clr-bg); color: var(--clr-text); font-family: 'Segoe UI', system-ui, sans-serif; overflow: hidden; }
+
+#app {
+  display: flex; flex-direction: column; align-items: center;
+  height: 100vh; padding: 1.5rem 1rem; gap: 1rem;
+}
+
+/* Header */
+header { width: 100%; display: flex; align-items: center; justify-content: space-between; }
+header h1 { font-size: 1rem; letter-spacing: .3em; color: var(--clr-muted); font-weight: 300; }
+
+.badge { display: flex; align-items: center; gap: .4rem; font-size: .75rem; padding: .3rem .7rem; border-radius: 99px; border: 1px solid var(--clr-border); }
+.badge .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--clr-muted); }
+.badge.connected .dot { background: #69f0ae; box-shadow: 0 0 6px #69f0ae; }
+.badge.disconnected .dot { background: #ff5252; }
+
+/* Orb */
+#orb-container { position: relative; flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; width: 100%; }
+#orb-canvas { width: 220px; height: 220px; border-radius: 50%; }
+#status-text { margin-top: .75rem; font-size: .85rem; letter-spacing: .15em; text-transform: uppercase; color: var(--clr-muted); transition: color .3s; }
+
+.state-listening #status-text { color: var(--clr-listening); }
+.state-thinking  #status-text { color: var(--clr-thinking); }
+.state-speaking  #status-text { color: var(--clr-speaking); }
+
+/* Dialogue */
+#dialogue { width: 100%; max-width: 480px; min-height: 80px; text-align: center; }
+#user-text  { font-size: .9rem; color: var(--clr-muted); margin-bottom: .4rem; min-height: 1.2em; }
+#jarvis-text { font-size: 1rem; color: var(--clr-text); line-height: 1.5; min-height: 1.5em; }
+
+/* Controls */
+#controls { display: flex; flex-direction: column; align-items: center; gap: .6rem; padding-bottom: .5rem; }
+
+#mic-btn {
+  width: 72px; height: 72px; border-radius: 50%; border: none; cursor: pointer;
+  background: radial-gradient(circle at 40% 35%, #1a1a2e, #0d0d1a);
+  box-shadow: 0 0 0 2px var(--clr-accent), 0 0 24px rgba(79,195,247,.25);
+  color: var(--clr-accent); display: flex; align-items: center; justify-content: center;
+  transition: box-shadow .2s, transform .15s;
+}
+#mic-btn:active { transform: scale(.93); }
+#mic-btn svg { width: 28px; height: 28px; }
+
+.state-listening #mic-btn { box-shadow: 0 0 0 2px var(--clr-listening), 0 0 32px rgba(105,240,174,.4); color: var(--clr-listening); }
+.state-thinking  #mic-btn { box-shadow: 0 0 0 2px var(--clr-thinking), 0 0 32px rgba(255,215,64,.3); }
+.state-speaking  #mic-btn { box-shadow: 0 0 0 2px var(--clr-speaking), 0 0 32px rgba(255,110,64,.3); }
+
+#mic-label { font-size: .7rem; letter-spacing: .12em; color: var(--clr-muted); text-transform: uppercase; }
+
+#stop-jarvis-btn {
+  position: fixed; bottom: 5.5rem; background: rgba(255,82,82,.15);
+  border: 1px solid #ff5252; color: #ff5252; padding: .5rem 1.2rem;
+  border-radius: 99px; font-size: .8rem; cursor: pointer;
+}
+
+/* Orb glow animation */
+@keyframes pulse-idle     { 0%,100%{opacity:.7} 50%{opacity:1} }
+@keyframes pulse-listening{ 0%,100%{box-shadow:0 0 20px 4px rgba(105,240,174,.4)} 50%{box-shadow:0 0 40px 10px rgba(105,240,174,.7)} }
+@keyframes pulse-thinking { 0%,100%{box-shadow:0 0 20px 4px rgba(255,215,64,.3)} 50%{box-shadow:0 0 40px 10px rgba(255,215,64,.6)} }
+@keyframes pulse-speaking { 0%,100%{box-shadow:0 0 20px 4px rgba(255,110,64,.3)} 50%{box-shadow:0 0 40px 10px rgba(255,110,64,.6)} }
+
+.state-idle      #orb-canvas { animation: pulse-idle      2s ease-in-out infinite; }
+.state-listening #orb-canvas { animation: pulse-listening 1s ease-in-out infinite; }
+.state-thinking  #orb-canvas { animation: pulse-thinking  .8s ease-in-out infinite; }
+.state-speaking  #orb-canvas { animation: pulse-speaking  .5s ease-in-out infinite; }

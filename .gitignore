@@ -1,5 +1,7 @@
 frontend/dist/
 frontend/node_modules/
+jarvis-server/node_modules/
+jarvis-server/dist/
 __pycache__/
 *.pyc
 *.pyo
@@ -8,3 +10,6 @@ jarvis_memoire.json
 jarvis_tts_*.mp3
 *.exe
 *.dat
+data/
+credentials.json
+token.json
