@@ -1,0 +1,10 @@
+frontend/dist/
+frontend/node_modules/
+__pycache__/
+*.pyc
+*.pyo
+.env
+jarvis_memoire.json
+jarvis_tts_*.mp3
+*.exe
+*.dat
