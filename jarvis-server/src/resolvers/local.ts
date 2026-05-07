@@ -1,17 +1,20 @@
+import { config } from "../config.js";
+
 const GREETINGS = ["bonjour", "bonsoir", "salut", "coucou", "hello", "bonne nuit"];
 const FAREWELLS  = ["au revoir", "bonne nuit", "à bientôt", "ciao", "bye"];
 
 export function resolveLocally(text: string): string | null {
   const t = text.toLowerCase().trim();
+  const name = config.userName;
 
   if (GREETINGS.some(g => t.startsWith(g))) {
     const hour = new Date().getHours();
     const salut = hour < 12 ? "Bonjour" : hour < 18 ? "Bon après-midi" : "Bonsoir";
-    return `${salut} Mickael ! Comment puis-je vous aider ?`;
+    return `${salut} ${name} ! Comment puis-je vous aider ?`;
   }
 
   if (FAREWELLS.some(f => t.includes(f))) {
-    return "À bientôt Mickael. Je reste disponible à tout moment.";
+    return `À bientôt ${name}. Je reste disponible à tout moment.`;
   }
 
   if (t.includes("quelle heure") || t === "l'heure" || t === "heure") {

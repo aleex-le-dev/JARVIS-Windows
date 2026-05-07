@@ -100,16 +100,17 @@ async function sendJarvisReply(text: string, _client: WsClient): Promise<void> {
     const audioBuf = await generateTTS(text);
     if (audioBuf) {
       broadcast({ action: "jarvis_audio", text, audio_b64: audioToBase64(audioBuf) });
+      // Fallback safety : si le client ne revient pas à idle (lecture ratée)
+      const safetyDelay = Math.min(Math.max(text.length * 80, 3000), 20000);
+      setTimeout(() => broadcast({ action: "set_state", state: "idle" }), safetyDelay);
     } else {
+      // Pas de TTS serveur : le navigateur gère la voix (SpeechSynthesis)
+      // → il appellera idle lui-même via l'event "end" de l'utterance
       broadcast({ action: "jarvis_response", text });
     }
   } catch {
     broadcast({ action: "jarvis_response", text });
   }
-
-  // Délai avant retour idle (basé sur longueur du texte)
-  const delay = Math.min(Math.max(text.length * 60, 2000), 15000);
-  setTimeout(() => broadcast({ action: "set_state", state: "idle" }), delay);
 }
 
 // ── WebSocket handler ────────────────────────────────────────────────────────

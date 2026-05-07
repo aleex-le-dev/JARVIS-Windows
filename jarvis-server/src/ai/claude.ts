@@ -6,15 +6,16 @@ import { quotaMgr, QuotaExceededError } from "./quota.js";
 
 let _client: Anthropic | null = null;
 
-function getClient(): Anthropic {
+function getClient(): Anthropic | null {
   if (!_client) {
-    if (!config.claudeApiKey) throw new Error("ANTHROPIC_API_KEY manquante");
+    if (!config.claudeApiKey) return null;
     _client = new Anthropic({ apiKey: config.claudeApiKey });
   }
   return _client;
 }
 
 export async function askClaude(text: string): Promise<string | null> {
+  if (!config.claudeApiKey) return null;
   if (!quotaMgr.isAvailable("claude")) {
     console.log(`[CLAUDE] Cooldown actif (${quotaMgr.remainingCooldown("claude")}s)`);
     return null;
@@ -22,6 +23,7 @@ export async function askClaude(text: string): Promise<string | null> {
 
   try {
     const client = getClient();
+    if (!client) return null;
     const history = getRecentHistory(15);
     const messages = history.map(h => ({
       role: h.role === "model" ? "assistant" as const : "user" as const,

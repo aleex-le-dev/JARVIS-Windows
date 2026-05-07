@@ -6,15 +6,16 @@ import { quotaMgr, QuotaExceededError } from "./quota.js";
 
 let _client: Groq | null = null;
 
-function getClient(): Groq {
+function getClient(): Groq | null {
   if (!_client) {
-    if (!config.groqApiKey) throw new Error("GROQ_API_KEY manquante");
+    if (!config.groqApiKey) return null;
     _client = new Groq({ apiKey: config.groqApiKey });
   }
   return _client;
 }
 
 export async function askGroq(text: string): Promise<string | null> {
+  if (!config.groqApiKey) return null;
   if (!quotaMgr.isAvailable("groq")) {
     console.log(`[GROQ] Cooldown actif (${quotaMgr.remainingCooldown("groq")}s)`);
     return null;
@@ -22,6 +23,7 @@ export async function askGroq(text: string): Promise<string | null> {
 
   try {
     const client = getClient();
+    if (!client) return null;
     const history = getRecentHistory(15);
     const messages: Groq.Chat.ChatCompletionMessageParam[] = [
       { role: "system", content: buildSystemPrompt() },

@@ -23,7 +23,7 @@ export async function askGemini(text: string): Promise<string | null> {
   try {
     const client = getClient();
     const model = client.getGenerativeModel({
-      model: "gemini-2.0-flash-exp",
+      model: "gemini-2.0-flash",
       systemInstruction: buildSystemPrompt(),
     });
 
@@ -46,6 +46,7 @@ export async function askGemini(text: string): Promise<string | null> {
       throw new QuotaExceededError(`Gemini quota: ${error.message}`);
     }
     console.error("[ERREUR GEMINI]", error.message);
+    console.error("[ERREUR GEMINI] Stack:", error.stack?.split("\n")[1]);
     return null;
   }
 }

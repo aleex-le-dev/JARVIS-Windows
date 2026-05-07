@@ -6,15 +6,16 @@ import { quotaMgr, QuotaExceededError } from "./quota.js";
 
 let _client: OpenAI | null = null;
 
-function getClient(): OpenAI {
+function getClient(): OpenAI | null {
   if (!_client) {
-    if (!config.grokApiKey) throw new Error("XAI_API_KEY manquante");
+    if (!config.grokApiKey) return null;
     _client = new OpenAI({ apiKey: config.grokApiKey, baseURL: "https://api.x.ai/v1" });
   }
   return _client;
 }
 
 export async function askGrok(text: string): Promise<string | null> {
+  if (!config.grokApiKey) return null;
   if (!quotaMgr.isAvailable("grok")) {
     console.log(`[GROK] Cooldown actif (${quotaMgr.remainingCooldown("grok")}s)`);
     return null;
@@ -22,6 +23,7 @@ export async function askGrok(text: string): Promise<string | null> {
 
   try {
     const client = getClient();
+    if (!client) return null;
     const history = getRecentHistory(15);
     const messages: OpenAI.Chat.ChatCompletionMessageParam[] = [
       { role: "system", content: buildSystemPrompt() },
