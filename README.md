@@ -8,7 +8,7 @@ Un assistant vocal en français, qui s'utilise depuis le navigateur : on lui par
 
 - **Quatre IA** : Gemini, Groq, Claude et Grok. Si l'une ne répond pas ou a atteint son quota, la suivante prend le relais.
 - **Voix** : reconnaissance vocale du navigateur et réponse parlée avec `edge-tts`, ou avec la voix du navigateur s'il n'est pas installé.
-- **Maison connectée** : lumières et prises avec Home Assistant.
+- **Maison connectée** : lumières, prises, scènes et chauffage avec Home Assistant.
 - **Mémoire** : les derniers échanges sont conservés.
 - **Interface** : une sphère animée en 3D, qui suit l'état de l'assistant.
 
@@ -27,7 +27,7 @@ Renseigne les clés dans `.env`, à la racine du projet, puis ouvre http://local
 
 Pour la voix `edge-tts` (facultatif) : `pip install edge-tts`.
 
-Les noms des lumières et des prises sont à adapter dans `jarvis-server/src/handlers/ha.ts`.
+Les noms des lumières, des prises et du thermostat sont à adapter dans `jarvis-server/src/handlers/ha.ts`.
 
 ## Accès depuis un autre appareil
 

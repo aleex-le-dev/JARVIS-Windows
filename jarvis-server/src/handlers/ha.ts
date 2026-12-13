@@ -17,6 +17,13 @@ const SWITCHES: Record<string, string> = {
   "cuisine": "switch.prise_cuisine",
 };
 
+// Une pièce absente de cette liste utilise le thermostat général
+const DEFAULT_THERMOSTAT = "climate.thermostat";
+const THERMOSTATS: Record<string, string> = {};
+
+const MIN_TEMPERATURE = 5;
+const MAX_TEMPERATURE = 28;
+
 const COLORS: Record<string, [number, number, number]> = {
   rouge:  [255, 0, 0],
   vert:   [0, 255, 0],
@@ -64,10 +71,14 @@ export async function handleHACommand(cmd: Record<string, unknown>): Promise<voi
       break;
     }
 
-    case "ha_thermostat": {
-      const temp = Number(cmd.temperature ?? 21);
+    case "ha_temperature": {
+      const temp = parseFloat(String(cmd.valeur).replace(",", "."));
+      // La valeur vient de l'IA : une erreur ne doit pas couper ou surchauffer la maison
+      if (!(temp >= MIN_TEMPERATURE && temp <= MAX_TEMPERATURE)) {
+        throw new Error(`Température refusée : ${cmd.valeur}`);
+      }
       await callService("climate", "set_temperature", {
-        entity_id: "climate.thermostat",
+        entity_id: THERMOSTATS[piece] ?? DEFAULT_THERMOSTAT,
         temperature: temp,
       });
       break;
