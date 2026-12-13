@@ -40,4 +40,5 @@ export interface Config {
   port: number;
   wsPort: number;
   userName: string;
+  password: string;
 }

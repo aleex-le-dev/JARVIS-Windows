@@ -26,8 +26,8 @@ RUN npm ci --omit=dev
 # Build compilé
 COPY --from=builder /app/jarvis-server/dist ./dist
 
-# Interface mobile (static files)
-COPY mobile/ ./mobile/
+# Interface web (fichiers statiques)
+COPY jarvis-server/public/ ./public/
 
 # Dossier data persistant
 RUN mkdir -p data

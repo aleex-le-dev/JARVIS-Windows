@@ -2,6 +2,7 @@ import { execFile } from "child_process";
 import { promisify } from "util";
 import { readFileSync, unlinkSync, existsSync } from "fs";
 import { tmpdir } from "os";
+import { join } from "path";
 import { randomUUID } from "crypto";
 
 const execFileAsync = promisify(execFile);
@@ -33,7 +34,7 @@ export async function generateTTS(text: string): Promise<Buffer | null> {
   const cleanText = text.replace(/\{[^}]*\}/gs, "").replace(/\s{2,}/g, " ").trim();
   if (!cleanText) return null;
 
-  const outFile = `${tmpdir()}\\jarvis_tts_${randomUUID()}.mp3`;
+  const outFile = join(tmpdir(), `jarvis_tts_${randomUUID()}.mp3`);
 
   try {
     await execFileAsync("edge-tts", [

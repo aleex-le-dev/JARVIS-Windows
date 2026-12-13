@@ -77,6 +77,8 @@ function connect() {
   ws.addEventListener("close", () => {
     setConnected(false);
     applyState("idle");
+    // Session expirée : recharger affiche la page de connexion
+    fetch("/api/status").then(r => { if (r.status === 401) location.reload(); }).catch(() => {});
     reconnectTimer = setTimeout(connect, RECONNECT_MS);
   });
   ws.addEventListener("error", () => setConnected(false));

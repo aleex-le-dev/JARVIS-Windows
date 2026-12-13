@@ -29,7 +29,19 @@ Pour la voix `edge-tts` (facultatif) : `pip install edge-tts`.
 
 Les noms des lumières et des prises sont à adapter dans `jarvis-server/src/handlers/ha.ts`.
 
-> Le serveur n'a pas de mot de passe : garde-le sur ton réseau local.
+## Accès depuis un autre appareil
+
+Par défaut, JARVIS n'est accessible que depuis le PC où il tourne. Pour l'ouvrir à un téléphone ou à un autre ordinateur, définis un mot de passe long dans `.env` :
+
+```
+JARVIS_PASSWORD=
+```
+
+Le navigateur demande alors ce mot de passe, puis garde la connexion 30 jours. Le changer ferme toutes les sessions. Le micro ne fonctionne qu'en HTTPS ou sur `localhost`.
+
+## Docker
+
+`docker-compose.yml` lance JARVIS derrière nginx en HTTPS, pour un serveur avec un nom de domaine. Crée d'abord le fichier `.env` : `JARVIS_PASSWORD` y est obligatoire. Ensuite, sur Ubuntu 22.04, `bash deploy.sh mon-domaine.fr` installe Docker, crée le certificat et démarre le tout.
 
 ## Technologies
 

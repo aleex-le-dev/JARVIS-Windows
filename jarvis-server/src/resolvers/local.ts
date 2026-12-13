@@ -19,22 +19,22 @@ export function resolveLocally(text: string): string | null {
 
   if (t.includes("quelle heure") || t === "l'heure" || t === "heure") {
     const now = new Date();
-    return `Il est ${now.getHours()}h${String(now.getMinutes()).padStart(2, "0")}, Mickael.`;
+    return `Il est ${now.getHours()}h${String(now.getMinutes()).padStart(2, "0")}, ${name}.`;
   }
 
   if (t.includes("quel jour") || t.includes("quelle date") || t.includes("on est le")) {
     const now = new Date();
     const days = ["dimanche", "lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi"];
     const months = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"];
-    return `Nous sommes ${days[now.getDay()]} ${now.getDate()} ${months[now.getMonth()]} ${now.getFullYear()}, Mickael.`;
+    return `Nous sommes ${days[now.getDay()]} ${now.getDate()} ${months[now.getMonth()]} ${now.getFullYear()}, ${name}.`;
   }
 
   if (t.includes("comment tu t'appelles") || t.includes("ton nom") || t === "qui es-tu" || t === "qui es tu") {
-    return "Je suis JARVIS, votre intelligence artificielle personnelle, Mickael.";
+    return `Je suis JARVIS, votre intelligence artificielle personnelle, ${name}.`;
   }
 
   if (t.includes("comment tu vas") || t === "ça va" || t === "ca va") {
-    return "Je fonctionne parfaitement, Mickael. Prêt à vous assister.";
+    return `Je fonctionne parfaitement, ${name}. Prêt à vous assister.`;
   }
 
   const mathResult = solveMath(t);
@@ -53,7 +53,7 @@ function solveMath(text: string): string | null {
       .replace(/\s+/g, "");
     const result = Function(`"use strict"; return (${expr})`)() as number;
     if (!isFinite(result)) return null;
-    return `${text.trim()} = ${Number.isInteger(result) ? result : result.toFixed(6).replace(/\.?0+$/, "")}, Mickael.`;
+    return `${text.trim()} = ${Number.isInteger(result) ? result : result.toFixed(6).replace(/\.?0+$/, "")}, ${config.userName}.`;
   } catch {
     return null;
   }

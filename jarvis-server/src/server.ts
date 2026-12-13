@@ -1,10 +1,11 @@
 import express from "express";
-import { createServer } from "http";
+import { createServer, type IncomingMessage } from "http";
 import { WebSocketServer, WebSocket } from "ws";
 import { join } from "path";
 import { randomUUID } from "crypto";
 import os from "os";
 import { config } from "./config.js";
+import { authEnabled, isWebSocketAllowed, setupAuth } from "./auth.js";
 import { loadHistory } from "./services/memory.js";
 import { generateTTS, audioToBase64 } from "./services/tts.js";
 import { askAI } from "./ai/router.js";
@@ -17,7 +18,14 @@ loadHistory();
 
 const app  = express();
 const server = createServer(app);
-const wss  = new WebSocketServer({ server, path: "/ws" });
+const wss  = new WebSocketServer({
+  server,
+  path: "/ws",
+  verifyClient: ({ req }: { req: IncomingMessage }) => isWebSocketAllowed(req),
+});
+
+// Avant les fichiers et l'API : rien n'est servi sans connexion
+setupAuth(app);
 
 // ── Static files (public/ inside jarvis-server/) ─────────────────────────────
 const PUBLIC_DIR = join(process.cwd(), "public");
@@ -175,10 +183,16 @@ setInterval(() => {
 }, 5_000);
 
 // ── Démarrage ────────────────────────────────────────────────────────────────
-server.listen(config.port, () => {
+// Sans mot de passe, JARVIS n'est joignable que depuis ce PC
+const HOST = authEnabled ? "0.0.0.0" : "127.0.0.1";
+
+server.listen(config.port, HOST, () => {
   console.log(`\n╔══════════════════════════════════════════╗`);
   console.log(`║  JARVIS Server v2.0 — TypeScript/Node.js ║`);
   console.log(`╠══════════════════════════════════════════╣`);
-  console.log(`║  HTTP + WebSocket : http://0.0.0.0:${config.port}  ║`);
+  console.log(`║  HTTP + WebSocket : http://${HOST}:${config.port}  ║`);
   console.log(`╚══════════════════════════════════════════╝\n`);
+  if (!authEnabled) {
+    console.warn("[AUTH] JARVIS_PASSWORD absent : accès limité à ce PC. Définissez-le dans .env pour un accès depuis le réseau.");
+  }
 });

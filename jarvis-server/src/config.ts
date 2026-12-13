@@ -24,6 +24,7 @@ export const config: Config = {
   port:           parseInt(require_env("HTTP_PORT", "8080")),
   wsPort:         parseInt(require_env("WS_PORT", "8765")),
   userName:       require_env("JARVIS_USER_NAME", "Alex"),
+  password:       require_env("JARVIS_PASSWORD"),
 };
 
 export function hasKey(key: keyof Config): boolean {
